@@ -4209,8 +4209,24 @@ function renderWalkStep() {
    ========================================================= */
 
 document.getElementById("teacher-panel").innerHTML = TEACHER_HTML;
+const TEACHER_NOTES_PASSWORD = "teacher";
 document.getElementById("teacher-btn").addEventListener("click", function () {
-  document.getElementById("teacher-panel").classList.toggle("open");
+  const panel = document.getElementById("teacher-panel");
+
+  if (sessionStorage.getItem("teacherNotesUnlocked") === "true") {
+    panel.classList.toggle("open");
+    return;
+  }
+
+  const entered = prompt("Teacher notes password:");
+  if (entered === null) return;
+
+  if (entered === TEACHER_NOTES_PASSWORD) {
+    sessionStorage.setItem("teacherNotesUnlocked", "true");
+    panel.classList.add("open");
+  } else {
+    alert("Incorrect password.");
+  }
 });
 document.getElementById("reset-all-btn").addEventListener("click", function () {
   if (confirm("Delete ALL saved code and progress on this computer and start again from the original starter code? (You stay logged in.) This cannot be undone.")) {
